@@ -1,16 +1,16 @@
 import React from 'react';
-import { Clock, BookOpen, Trash2, CalendarClock, CheckCircle, Circle } from 'lucide-react';
+import { Clock, BookOpen, Trash2, CalendarClock, CheckCircle, Circle, Pencil } from 'lucide-react';
 import { cn } from '../lib/utils';
 
-const SessionCard = ({ session, subjectId, onUpdate, onDelete, onRescheduleClick }) => {
+const SessionCard = ({ session, subjectId, onUpdate, onDelete, onRescheduleClick, onEditClick }) => {
   const toggleComplete = () => {
     onUpdate(session.id, { completed: !session.completed });
   };
 
   const bgColors = {
-    math: session.completed ? 'bg-premium-red/20 border-premium-red/30' : 'bg-card backdrop-blur-md border-premium-red/50 shadow-sm',
-    physics: session.completed ? 'bg-premium-gold/20 border-premium-gold/30' : 'bg-card backdrop-blur-md border-premium-gold/50 shadow-sm',
-    chemistry: session.completed ? 'bg-slate-100 border-slate-200' : 'bg-card backdrop-blur-md border-slate-300 shadow-sm',
+    math: session.completed ? 'bg-red-50 border-premium-red/30' : 'bg-white border-premium-red/40 shadow-sm',
+    physics: session.completed ? 'bg-amber-50 border-premium-gold/30' : 'bg-white border-premium-gold/40 shadow-sm',
+    chemistry: session.completed ? 'bg-slate-100 border-slate-200' : 'bg-white border-slate-300 shadow-sm',
   };
 
   const textColors = {
@@ -21,41 +21,54 @@ const SessionCard = ({ session, subjectId, onUpdate, onDelete, onRescheduleClick
 
   return (
     <div className={cn(
-      "p-4 rounded-xl border relative group transition-all duration-300 hover:shadow-glass hover:-translate-y-1",
+      "p-4 rounded-xl border relative group transition-all duration-300 hover:shadow-md hover:-translate-y-0.5",
       bgColors[subjectId],
-      session.completed && "opacity-75 grayscale-[30%]"
+      session.completed && "opacity-70"
     )}>
-      <div className="flex justify-between items-start mb-2">
-        <h4 className={cn("font-bold pr-6", session.completed ? "line-through text-cream/50" : "text-slate-900")}>
-          {session.title}
-        </h4>
-        <button 
+      {/* Action buttons (visible on hover) */}
+      <div className="absolute top-3 right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+        <button
+          onClick={onEditClick}
+          className="p-1.5 rounded-lg bg-amber-100 text-amber-600 hover:bg-amber-200 transition-colors"
+          title="Chỉnh sửa ca học"
+        >
+          <Pencil className="w-3.5 h-3.5" />
+        </button>
+        <button
           onClick={() => onDelete(session.id)}
-          className="text-cream/30 hover:text-premium-red transition-colors absolute top-4 right-4 opacity-0 group-hover:opacity-100"
+          className="p-1.5 rounded-lg bg-red-100 text-red-500 hover:bg-red-200 transition-colors"
           title="Xóa ca học"
         >
-          <Trash2 className="w-4 h-4" />
+          <Trash2 className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      <div className="flex items-center gap-2 text-sm text-cream/70 mb-2 font-medium">
-        <Clock className={cn("w-4 h-4", textColors[subjectId])} />
-        {session.startTime} - {session.endTime}
+      {/* Title */}
+      <h4 className={cn("font-bold pr-16 mb-2 leading-snug", session.completed ? "line-through text-slate-400" : "text-slate-900")}>
+        {session.title}
+      </h4>
+
+      {/* Time */}
+      <div className="flex items-center gap-2 text-sm font-medium mb-2">
+        <Clock className={cn("w-4 h-4 flex-shrink-0", textColors[subjectId])} />
+        <span className="text-slate-600">{session.startTime} – {session.endTime}</span>
       </div>
 
+      {/* Notes */}
       {session.notes && (
-        <div className="flex items-start gap-2 text-sm text-cream/60 bg-darker/50 p-2 rounded-lg mt-2 mb-3">
-          <BookOpen className="w-4 h-4 mt-0.5 flex-shrink-0" />
+        <div className="flex items-start gap-2 text-xs text-slate-500 bg-slate-50 border border-slate-100 p-2 rounded-lg mt-2 mb-3">
+          <BookOpen className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-slate-400" />
           <p className="italic">{session.notes}</p>
         </div>
       )}
 
-      <div className="flex items-center justify-between mt-3 pt-3 border-t border-border">
-        <button 
+      {/* Bottom actions */}
+      <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-100">
+        <button
           onClick={toggleComplete}
           className={cn(
             "flex items-center gap-1.5 text-sm font-semibold transition-colors",
-            session.completed ? "text-premium-gold" : "text-cream/50 hover:text-premium-gold"
+            session.completed ? "text-emerald-600" : "text-slate-400 hover:text-emerald-600"
           )}
         >
           {session.completed ? <CheckCircle className="w-5 h-5" /> : <Circle className="w-5 h-5" />}
@@ -63,11 +76,11 @@ const SessionCard = ({ session, subjectId, onUpdate, onDelete, onRescheduleClick
         </button>
 
         {!session.completed && (
-          <button 
+          <button
             onClick={onRescheduleClick}
-            className="flex items-center gap-1 text-sm font-semibold text-premium-red hover:text-white bg-premium-red/10 hover:bg-premium-red/30 border border-premium-red/20 px-3 py-1.5 rounded-lg transition-colors"
+            className="flex items-center gap-1 text-xs font-semibold text-premium-red hover:bg-premium-red/10 border border-premium-red/20 px-2.5 py-1.5 rounded-lg transition-colors"
           >
-            <CalendarClock className="w-4 h-4" />
+            <CalendarClock className="w-3.5 h-3.5" />
             Học bù
           </button>
         )}

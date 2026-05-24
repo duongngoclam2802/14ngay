@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
 import SessionCard from './SessionCard';
+import EditSessionModal from './EditSessionModal';
 import { cn } from '../lib/utils';
 
 const colorThemes = {
@@ -16,6 +17,8 @@ const headerColors = {
 };
 
 const SubjectColumn = ({ subject, dateStr, sessions, onAddClick, onUpdateSession, onDeleteSession, onRescheduleClick }) => {
+  const [editingSession, setEditingSession] = useState(null);
+
   return (
     <div className={cn("rounded-2xl border flex flex-col h-full overflow-hidden transition-all duration-300", colorThemes[subject.id])}>
       <div className={cn("py-3 px-4 rounded-t-xl font-bold flex flex-col", headerColors[subject.id])}>
@@ -40,6 +43,7 @@ const SubjectColumn = ({ subject, dateStr, sessions, onAddClick, onUpdateSession
               onUpdate={onUpdateSession}
               onDelete={onDeleteSession}
               onRescheduleClick={() => onRescheduleClick(session)}
+              onEditClick={() => setEditingSession(session)}
             />
           ))
         )}
@@ -59,6 +63,18 @@ const SubjectColumn = ({ subject, dateStr, sessions, onAddClick, onUpdateSession
           Thêm ca học
         </button>
       </div>
+
+      {editingSession && (
+        <EditSessionModal
+          isOpen={!!editingSession}
+          onClose={() => setEditingSession(null)}
+          session={editingSession}
+          onSave={(id, updates) => {
+            onUpdateSession(id, updates);
+            setEditingSession(null);
+          }}
+        />
+      )}
     </div>
   );
 };
