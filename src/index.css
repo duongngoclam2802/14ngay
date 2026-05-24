@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-premium-red: #D8152D;
+  --color-premium-redDark: #A00D1F;
+  --color-premium-redLight: #F25265;
+  --color-premium-gold: #C5A059;
+  --color-premium-goldDark: #9C7A3B;
+  --color-premium-goldLight: #E3C48A;
+  --color-cream: #F9F6F0;
+  --color-creamDark: #EBE5D9;
+  --color-dark: #121212;
+  --color-darker: #0A0A0A;
+  --color-card: rgba(255, 255, 255, 0.05);
+  --color-border: rgba(255, 255, 255, 0.1);
+
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-glass-sm: 0 4px 16px 0 rgba(0, 0, 0, 0.25);
+  --shadow-neon-red: 0 0 15px rgba(216, 21, 45, 0.5);
+  --shadow-neon-gold: 0 0 15px rgba(197, 160, 89, 0.5);
+
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-dark text-cream font-sans antialiased min-h-screen relative overflow-x-hidden;
+    background: radial-gradient(circle at 15% 50%, rgba(160, 13, 31, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(197, 160, 89, 0.15), transparent 25%),
+                #121212;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card backdrop-blur-xl border border-border rounded-2xl shadow-glass transition-all duration-300;
+  }
+  
+  .glass-input {
+    @apply w-full bg-darker/50 backdrop-blur-md border border-border rounded-xl px-4 py-3 text-cream 
+           focus:outline-none focus:border-premium-red focus:shadow-neon-red focus:ring-1 focus:ring-premium-red 
+           transition-all duration-300 placeholder-white/30;
+  }
+
+  .glass-btn {
+    @apply relative overflow-hidden bg-card backdrop-blur-md border border-border text-cream 
+           px-6 py-3 rounded-xl font-medium transition-all duration-300 
+           hover:shadow-neon-red hover:border-premium-red/50 hover:text-white
+           active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .glass-btn-primary {
+    @apply bg-premium-red text-white border-premium-redLight hover:bg-premium-redLight hover:shadow-neon-red;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+::-webkit-scrollbar-track {
+  @apply bg-darker rounded-full;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full hover:bg-premium-red/50 transition-colors;
+}
