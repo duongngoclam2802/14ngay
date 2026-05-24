@@ -5,6 +5,7 @@ import { format, addDays } from 'date-fns';
 import { Calendar, LayoutDashboard, Settings, Copy, Check } from 'lucide-react';
 import Dashboard from './components/Dashboard';
 import Schedule from './components/Schedule';
+import UpcomingSession from './components/UpcomingSession';
 import { cn } from './lib/utils';
 
 function App() {
@@ -222,6 +223,7 @@ function App() {
 
       {startDates && activeTab !== 'settings' && (
         <main className="transition-all duration-300">
+          <UpcomingSession sessions={sessions} startDates={startDates} />
           {activeTab === 'dashboard' ? (
             <Dashboard sessions={sessions} startDates={startDates} />
           ) : (

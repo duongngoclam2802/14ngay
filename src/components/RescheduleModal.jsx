@@ -4,8 +4,10 @@ import { addDays, format, differenceInDays } from 'date-fns';
 
 const RescheduleModal = ({ isOpen, onClose, session, onSave, onAdd, startDates }) => {
   const [newDayOffset, setNewDayOffset] = useState(session?.dayOffset.toString());
-  const [startTime, setStartTime] = useState(session?.startTime);
-  const [endTime, setEndTime] = useState(session?.endTime);
+  const [startHour, setStartHour] = useState(session?.startTime?.split(':')[0] || '08');
+  const [startMinute, setStartMinute] = useState(session?.startTime?.split(':')[1] || '00');
+  const [endHour, setEndHour] = useState(session?.endTime?.split(':')[0] || '09');
+  const [endMinute, setEndMinute] = useState(session?.endTime?.split(':')[1] || '00');
 
   if (!isOpen || !session) return null;
 
@@ -15,8 +17,8 @@ const RescheduleModal = ({ isOpen, onClose, session, onSave, onAdd, startDates }
     
     onSave(session.id, {
       dayOffset: targetDayOffset,
-      startTime,
-      endTime,
+      startTime: `${startHour}:${startMinute}`,
+      endTime: `${endHour}:${endMinute}`,
       completed: false
     });
     
@@ -59,23 +61,27 @@ const RescheduleModal = ({ isOpen, onClose, session, onSave, onAdd, startDates }
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1">Bắt đầu</label>
-              <input 
-                type="time" 
-                className="glass-input w-full"
-                value={startTime}
-                onChange={e => setStartTime(e.target.value)}
-                required
-              />
+              <div className="flex gap-2">
+                <select className="glass-input px-2" value={startHour} onChange={e => setStartHour(e.target.value)}>
+                  {Array.from({length: 24}).map((_, i) => <option key={i} value={i.toString().padStart(2, '0')}>{i.toString().padStart(2, '0')}</option>)}
+                </select>
+                <span className="text-xl font-bold text-slate-700 self-center">:</span>
+                <select className="glass-input px-2" value={startMinute} onChange={e => setStartMinute(e.target.value)}>
+                  {Array.from({length: 12}).map((_, i) => <option key={i} value={(i*5).toString().padStart(2, '0')}>{(i*5).toString().padStart(2, '0')}</option>)}
+                </select>
+              </div>
             </div>
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1">Kết thúc</label>
-              <input 
-                type="time" 
-                className="glass-input w-full"
-                value={endTime}
-                onChange={e => setEndTime(e.target.value)}
-                required
-              />
+              <div className="flex gap-2">
+                <select className="glass-input px-2" value={endHour} onChange={e => setEndHour(e.target.value)}>
+                  {Array.from({length: 24}).map((_, i) => <option key={i} value={i.toString().padStart(2, '0')}>{i.toString().padStart(2, '0')}</option>)}
+                </select>
+                <span className="text-xl font-bold text-slate-700 self-center">:</span>
+                <select className="glass-input px-2" value={endMinute} onChange={e => setEndMinute(e.target.value)}>
+                  {Array.from({length: 12}).map((_, i) => <option key={i} value={(i*5).toString().padStart(2, '0')}>{(i*5).toString().padStart(2, '0')}</option>)}
+                </select>
+              </div>
             </div>
           </div>
 

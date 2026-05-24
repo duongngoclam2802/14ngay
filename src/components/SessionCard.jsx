@@ -8,15 +8,15 @@ const SessionCard = ({ session, subjectId, onUpdate, onDelete, onRescheduleClick
   };
 
   const bgColors = {
-    math: session.completed ? 'bg-premium-red/20 border-premium-red/30' : 'bg-card backdrop-blur-md border-premium-red/50 shadow-[0_0_10px_rgba(216,21,45,0.1)]',
-    physics: session.completed ? 'bg-premium-gold/20 border-premium-gold/30' : 'bg-card backdrop-blur-md border-premium-gold/50 shadow-[0_0_10px_rgba(197,160,89,0.1)]',
-    chemistry: session.completed ? 'bg-white/10 border-white/20' : 'bg-card backdrop-blur-md border-cream/50 shadow-[0_0_10px_rgba(249,246,240,0.1)]',
+    math: session.completed ? 'bg-premium-red/20 border-premium-red/30' : 'bg-card backdrop-blur-md border-premium-red/50 shadow-sm',
+    physics: session.completed ? 'bg-premium-gold/20 border-premium-gold/30' : 'bg-card backdrop-blur-md border-premium-gold/50 shadow-sm',
+    chemistry: session.completed ? 'bg-slate-100 border-slate-200' : 'bg-card backdrop-blur-md border-slate-300 shadow-sm',
   };
 
   const textColors = {
     math: 'text-premium-red',
     physics: 'text-premium-gold',
-    chemistry: 'text-cream',
+    chemistry: 'text-slate-600',
   };
 
   return (
@@ -26,7 +26,7 @@ const SessionCard = ({ session, subjectId, onUpdate, onDelete, onRescheduleClick
       session.completed && "opacity-75 grayscale-[30%]"
     )}>
       <div className="flex justify-between items-start mb-2">
-        <h4 className={cn("font-bold pr-6", session.completed ? "line-through text-cream/50" : "text-white")}>
+        <h4 className={cn("font-bold pr-6", session.completed ? "line-through text-cream/50" : "text-slate-900")}>
           {session.title}
         </h4>
         <button 

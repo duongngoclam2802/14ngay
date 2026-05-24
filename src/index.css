@@ -7,17 +7,17 @@
   --color-premium-gold: #C5A059;
   --color-premium-goldDark: #9C7A3B;
   --color-premium-goldLight: #E3C48A;
-  --color-cream: #F9F6F0;
-  --color-creamDark: #EBE5D9;
-  --color-dark: #121212;
-  --color-darker: #0A0A0A;
-  --color-card: rgba(255, 255, 255, 0.05);
-  --color-border: rgba(255, 255, 255, 0.1);
+  --color-cream: #1E293B; /* Slate 800 for dark text */
+  --color-creamDark: #334155; /* Slate 700 */
+  --color-dark: #F8FAFC; /* Slate 50 for light bg */
+  --color-darker: #FFFFFF; /* White */
+  --color-card: rgba(255, 255, 255, 0.8);
+  --color-border: rgba(0, 0, 0, 0.1);
 
-  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  --shadow-glass-sm: 0 4px 16px 0 rgba(0, 0, 0, 0.25);
-  --shadow-neon-red: 0 0 15px rgba(216, 21, 45, 0.5);
-  --shadow-neon-gold: 0 0 15px rgba(197, 160, 89, 0.5);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  --shadow-glass-sm: 0 4px 16px 0 rgba(0, 0, 0, 0.05);
+  --shadow-neon-red: 0 0 15px rgba(216, 21, 45, 0.3);
+  --shadow-neon-gold: 0 0 15px rgba(197, 160, 89, 0.3);
 
   --font-sans: 'Inter', sans-serif;
 }
@@ -25,9 +25,9 @@
 @layer base {
   body {
     @apply bg-dark text-cream font-sans antialiased min-h-screen relative overflow-x-hidden;
-    background: radial-gradient(circle at 15% 50%, rgba(160, 13, 31, 0.15), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(197, 160, 89, 0.15), transparent 25%),
-                #121212;
+    background: radial-gradient(circle at 15% 50%, rgba(216, 21, 45, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(197, 160, 89, 0.05), transparent 25%),
+                #F8FAFC;
   }
 }
 
@@ -39,7 +39,7 @@
   .glass-input {
     @apply w-full bg-darker/50 backdrop-blur-md border border-border rounded-xl px-4 py-3 text-cream 
            focus:outline-none focus:border-premium-red focus:shadow-neon-red focus:ring-1 focus:ring-premium-red 
-           transition-all duration-300 placeholder-white/30;
+           transition-all duration-300 placeholder-slate-400;
   }
 
   .glass-btn {

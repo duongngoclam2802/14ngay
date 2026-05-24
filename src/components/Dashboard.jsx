@@ -30,7 +30,7 @@ const Dashboard = ({ sessions, startDate }) => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="glass-card p-6 flex flex-col justify-center items-center">
           <h3 className="text-xl font-bold text-cream mb-2">Tổng số ca học</h3>
-          <p className="text-5xl font-extrabold text-white">{totalSessions}</p>
+          <p className="text-5xl font-extrabold text-slate-900">{totalSessions}</p>
         </div>
         <div className="glass-card p-6 flex flex-col justify-center items-center">
           <h3 className="text-xl font-bold text-premium-gold mb-2">Đã hoàn thành</h3>

@@ -3,8 +3,10 @@ import { X } from 'lucide-react';
 
 const AddSessionModal = ({ isOpen, onClose, onSave, dayOffset, subjectId }) => {
   const [title, setTitle] = useState('');
-  const [startTime, setStartTime] = useState('08:00');
-  const [endTime, setEndTime] = useState('09:00');
+  const [startHour, setStartHour] = useState('08');
+  const [startMinute, setStartMinute] = useState('00');
+  const [endHour, setEndHour] = useState('09');
+  const [endMinute, setEndMinute] = useState('00');
   const [notes, setNotes] = useState('');
 
   if (!isOpen) return null;
@@ -17,8 +19,8 @@ const AddSessionModal = ({ isOpen, onClose, onSave, dayOffset, subjectId }) => {
       dayOffset,
       subject: subjectId,
       title,
-      startTime,
-      endTime,
+      startTime: `${startHour}:${startMinute}`,
+      endTime: `${endHour}:${endMinute}`,
       notes,
     });
     onClose();
@@ -50,23 +52,27 @@ const AddSessionModal = ({ isOpen, onClose, onSave, dayOffset, subjectId }) => {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1">Bắt đầu</label>
-              <input 
-                type="time" 
-                className="glass-input w-full"
-                value={startTime}
-                onChange={e => setStartTime(e.target.value)}
-                required
-              />
+              <div className="flex gap-2">
+                <select className="glass-input px-2" value={startHour} onChange={e => setStartHour(e.target.value)}>
+                  {Array.from({length: 24}).map((_, i) => <option key={i} value={i.toString().padStart(2, '0')}>{i.toString().padStart(2, '0')}</option>)}
+                </select>
+                <span className="text-xl font-bold text-slate-700 self-center">:</span>
+                <select className="glass-input px-2" value={startMinute} onChange={e => setStartMinute(e.target.value)}>
+                  {Array.from({length: 12}).map((_, i) => <option key={i} value={(i*5).toString().padStart(2, '0')}>{(i*5).toString().padStart(2, '0')}</option>)}
+                </select>
+              </div>
             </div>
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1">Kết thúc</label>
-              <input 
-                type="time" 
-                className="glass-input w-full"
-                value={endTime}
-                onChange={e => setEndTime(e.target.value)}
-                required
-              />
+              <div className="flex gap-2">
+                <select className="glass-input px-2" value={endHour} onChange={e => setEndHour(e.target.value)}>
+                  {Array.from({length: 24}).map((_, i) => <option key={i} value={i.toString().padStart(2, '0')}>{i.toString().padStart(2, '0')}</option>)}
+                </select>
+                <span className="text-xl font-bold text-slate-700 self-center">:</span>
+                <select className="glass-input px-2" value={endMinute} onChange={e => setEndMinute(e.target.value)}>
+                  {Array.from({length: 12}).map((_, i) => <option key={i} value={(i*5).toString().padStart(2, '0')}>{(i*5).toString().padStart(2, '0')}</option>)}
+                </select>
+              </div>
             </div>
           </div>
 
